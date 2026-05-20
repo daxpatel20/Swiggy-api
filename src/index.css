@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body{
+  background:#0b0d14;
+  font-family: "Inter", sans-serif;
+}
+
+.swiftInput{
+  @apply w-full bg-[#151822] border border-[#2a2d3a] rounded-2xl px-4 py-3 text-white outline-none focus:border-orange-500 transition;
+}
+
+.swiftBtn{
+  @apply w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-semibold py-3 rounded-2xl hover:opacity-90 transition active:scale-[0.98];
+}
+
+.glassCard{
+  @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl;
+}
+
+.gradientBorder{
+  position:relative;
+}
+
+.gradientBorder::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:24px;
+  padding:1px;
+  background:linear-gradient(135deg,#ff7a18,#ff3d00,#ffb800);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
